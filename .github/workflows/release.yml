@@ -9,6 +9,9 @@ on:
     tags:
       - '*'
 
+permissions:
+  contents: write
+
 jobs:
   build:
     name: Build
@@ -45,5 +48,5 @@ jobs:
           files: build/*
           draft: false
           prerelease: false
-          repository: metatube-community/metatube-server-releases
-          token: ${{ secrets.ORG_PAT }}
+          repository: ${{ github.repository_owner == 'metatube-community' && 'metatube-community/metatube-server-releases' || github.repository }}
+          token: ${{ github.repository_owner == 'metatube-community' && secrets.ORG_PAT || secrets.GITHUB_TOKEN }}
